@@ -330,7 +330,8 @@ with right:
         st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
         st.markdown("### How could a black hole be ejected?")
         st.write(
-            "Black holes can be displaced from their host galaxies through powerful "
+            "Physicists believe there are black holes in the centre of galaxies, however"
+            "they can be displaced from their host galaxies through powerful "
             "interactions. Two proposed mechanisms are gravitational-wave recoil "
             "after a black-hole merger, and a three-body interaction involving "
             "multiple black holes."
