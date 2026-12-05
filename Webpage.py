@@ -330,7 +330,7 @@ with right:
         st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
         st.markdown("### How could a black hole be ejected?")
         st.write(
-            "Physicists believe there are black holes in the centre of galaxies, however"
+            "Physicists believe there are black holes in the centre of galaxies, however "
             "they can be displaced from their host galaxies through powerful "
             "interactions. Two proposed mechanisms are gravitational-wave recoil "
             "after a black-hole merger, and a three-body interaction involving "
@@ -338,22 +338,24 @@ with right:
         )
 
         st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
-        st.markdown("### Possible ejection sequence")
+        st.markdown("### Possible ejection sequence: marger gravitational-wave recoil")
         st.markdown(
             """
             1. Two galaxies merge, bringing their central black holes together.
             2. The black holes interact and may merge.
-            3. Asymmetric gravitational-wave emission can give the remnant a recoil.
+            3. Asymmetric gravitational-waves can give the remnant a recoil.
             4. If the recoil is strong enough, the black hole may travel away from
                the galaxy with stars around it.
             """
         )
 
         st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
-        st.markdown("### What would support this idea?")
-        st.write(
-            "A candidate might show evidence of motion away from a galaxy, a compact "
-            "trail of associated stars, or signs of a past merger. These clues need "
-            "observational confirmation; this illustration is not evidence that "
-            "RHB-1 was ejected."
+        st.markdown("### Possible ejection sequence: three-body interaction")
+        st.markdown(
+            """
+            1. There is a binary black hole system in the centre of a galaxy (two black holes orbiting each other)
+            2. Another large body disrupts the binary system
+            3. Causing a possible ejection if the black hole (RBH-1) reaches a certain speed to escape the gravitational pull
+            4. Because RBH-1 is traveling at around 964 k/s the speed is considered enough for it to escape.
+            """
         )
