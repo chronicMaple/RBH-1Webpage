@@ -2,4 +2,5 @@
 - The page has a 3d model of the star trail and the blackhole in a simplified manner by it 
 - On the top righthand corner there is the name of the blackhole 'RHB-1' and the basics about it (speed, age, origin...)
 - Directly below the text and aligned with it a graph of the gravitational pull in its proximity
-- sdfghjioiuyredfghjkjhgfd
+- On a corner show how much it was scaled down to fit in a 3d model
+- When the users cursor goes over the star trail i want there to be a small text box telling them how far that is from the original galaxy and what is the temperature for the atrs and their age
