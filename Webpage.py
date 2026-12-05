@@ -312,11 +312,19 @@ with left:
         <div class="scale-badge">
             Model scale<br>
             <strong>1 unit : 5 kpc</strong>
-            <strong>1 kpc = 3 261.5 light years</strong>
         </div>
         """,
         unsafe_allow_html=True,
     )
+    st.markdown(
+            """
+            <div class="scale-badge">
+                Units<br>
+                <strong>1 kpc = 3 261.5 light years</strong>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
     st.markdown("</div>", unsafe_allow_html=True)
 
 # -------------------- Black hole ejection theory --------------------
