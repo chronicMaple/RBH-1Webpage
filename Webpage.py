@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -116,7 +115,7 @@ BLACK_HOLE_MASS_SOLAR = 8.5e7
 BLACK_HOLE_MASS_KG = BLACK_HOLE_MASS_SOLAR * SOLAR_MASS
 
 st.markdown(
-    '<div class="object-subtitle">Simplified visual model • illustrative values</div>',
+    '<div class="object-subtitle">Black hole ejection • simplified illustrative model</div>',
     unsafe_allow_html=True,
 )
 
@@ -430,6 +429,44 @@ with right:
         </div>
         """,
         unsafe_allow_html=True,
+    )
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+# -------------------- Black hole ejection theory --------------------
+with right:
+    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
+    st.markdown('<div class="object-title">RHB-1</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="object-subtitle">A possible runaway black hole</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("### How could a black hole be ejected?")
+    st.write(
+        "Black holes can be displaced from their host galaxies through powerful "
+        "interactions. Two proposed mechanisms are gravitational-wave recoil "
+        "after a black-hole merger, and a three-body interaction involving "
+        "multiple black holes."
+    )
+
+    st.markdown("### Possible ejection sequence")
+    st.markdown(
+        """
+        1. Two galaxies merge, bringing their central black holes together.
+        2. The black holes interact and may merge.
+        3. Asymmetric gravitational-wave emission can give the remnant a recoil.
+        4. If the recoil is strong enough, the black hole may travel away from
+           the galaxy with stars around it.
+        """
+    )
+
+    st.markdown("### What would support this idea?")
+    st.write(
+        "A candidate might show evidence of motion away from a galaxy, a compact "
+        "trail of associated stars, or signs of a past merger. These clues need "
+        "observational confirmation; the illustration here is not evidence that "
+        "RHB-1 was ejected."
     )
 
     st.markdown("</div>", unsafe_allow_html=True)
