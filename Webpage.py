@@ -321,9 +321,9 @@ with left:
 # -------------------- Black hole ejection theory --------------------
 with right:
     with st.container(height=650, border=False):
-        st.markdown('<div class="object-title">RHB-1</div>', unsafe_allow_html=True)
+        st.markdown('<div class="object-title">RBH-1</div>', unsafe_allow_html=True)
         st.markdown(
-            '<div class="object-subtitle">A possible runaway black hole</div>',
+            '<div class="object-subtitle">A possible runaway black hole leaving a trail of stars behind it!!</div>',
             unsafe_allow_html=True,
         )
 
