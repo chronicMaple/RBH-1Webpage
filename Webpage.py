@@ -67,21 +67,21 @@ st.markdown(
         margin-bottom: 14px;
     }
 
+    .model-badges {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
     .scale-badge {
-        position: absolute;
-        right: 22px;
-        bottom: 18px;
-        z-index: 20;
         background: rgba(9, 14, 31, 0.92);
         border: 1px solid rgba(173, 195, 255, 0.28);
         border-radius: 8px;
         padding: 8px 11px;
         color: #bbc9ed;
         font-size: 12px;
-    }
-
-    .units-badge {
-        bottom: 100px;
     }
 
     .model-column {
@@ -136,7 +136,6 @@ with left:
     st.markdown('<div class="model-column">', unsafe_allow_html=True)
 
     # Synthetic but structured star-trail data.
-    rng = np.random.default_rng(19)
     t = np.linspace(0, 1, 31)
 
     trail_x = 1.15 * (t - 0.5)
@@ -144,16 +143,15 @@ with left:
     trail_z = 0.58 * np.cos(t * np.pi * 1.35) - 0.15
 
     distance_kpc = 22.0 - 14.0 * t
-    temperatures = 5200 + 2500 * np.exp(-((t - 0.35) / 0.24) ** 2)
-    temperatures += rng.normal(0, 180, len(t))
-    ages_gyr = 12.5 - 7.2 * t + rng.normal(0, 0.08, len(t))
+    # Schematic color values for visualization, not measured HST photometry.
+    f606w_minus_f814w = 0.35 + 0.8 * t
 
     star_hover_text = [
         (
             f"<b>Trail star {i + 1}</b><br>"
             f"Distance from original galaxy: {distance_kpc[i]:.1f} kpc<br>"
-            f"Surface temperature: {temperatures[i]:,.0f} K<br>"
-            f"Estimated age: {ages_gyr[i]:.2f} billion years"
+            f"Schematic F606W − F814W color: {f606w_minus_f814w[i]:.2f} mag<br>"
+            "Illustration only; not an observed HST measurement or age estimate"
         )
         for i in range(len(t))
     ]
@@ -182,15 +180,14 @@ with left:
             mode="markers",
             marker=dict(
                 size=6,
-                color=temperatures,
+                color=f606w_minus_f814w,
                 colorscale=[
-                    [0, "#4e73ff"],
-                    [0.45, "#b6cbff"],
-                    [0.72, "#fff3ca"],
-                    [1, "#ffad66"],
+                    [0, "#6f91ff"],
+                    [0.5, "#e5dcff"],
+                    [1, "#ffad72"],
                 ],
-                cmin=5200,
-                cmax=7800,
+                cmin=0.35,
+                cmax=1.15,
                 opacity=0.95,
                 line=dict(width=0),
             ),
@@ -313,22 +310,19 @@ with left:
 
     st.markdown(
         """
-        <div class="scale-badge">
-            Model scale<br>
-            <strong>1 unit : 5 kpc</strong>
+        <div class="model-badges">
+            <div class="scale-badge">
+                Model scale<br>
+                <strong>1 unit : 5 kpc</strong>
+            </div>
+            <div class="scale-badge">
+                Simplified units<br>
+                <strong>1 kpc ≈ 3,262 light-years</strong>
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    st.markdown(
-            """
-            <div class="scale-badge units-badge">
-                Units<br>
-                <strong>1 kpc = 3 261.5 light years</strong>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
     st.markdown("</div>", unsafe_allow_html=True)
 
 # -------------------- Black hole ejection theory --------------------
@@ -336,7 +330,7 @@ with right:
     with st.container(height=650, border=False):
         st.markdown('<div class="object-title">RBH-1</div>', unsafe_allow_html=True)
         st.markdown(
-            '<div class="object-subtitle">A possible runaway black hole leaving a trail of stars behind it!!</div>',
+            '<div class="object-subtitle">A possible runaway black hole and a star-forming wake</div>',
             unsafe_allow_html=True,
         )
 
@@ -351,24 +345,66 @@ with right:
         )
 
         st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
-        st.markdown("### Possible ejection sequence: marger gravitational-wave recoil")
+        st.markdown("### One possible route: gravitational-wave recoil")
         st.markdown(
             """
-            1. Two galaxies merge, bringing their central black holes together.
-            2. The black holes interact and may merge.
-            3. Asymmetric gravitational-waves can give the remnant a recoil.
-            4. If the recoil is strong enough, the black hole may travel away from
-               the galaxy with stars around it.
+            When two black holes merge, they can emit gravitational waves
+            unevenly. The merged black hole may get a recoil kick and move away
+            from its galaxy.
             """
         )
 
         st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
-        st.markdown("### Possible ejection sequence: three-body interaction")
+        st.markdown("### Another route: a three-body interaction")
         st.markdown(
             """
-            1. There is a binary black hole system in the centre of a galaxy (two black holes orbiting each other)
-            2. Another large body disrupts the binary system
-            3. Causing a possible ejection if the black hole (RBH-1) reaches a certain speed to escape the gravitational pull
-            4. Because RBH-1 is traveling at around 964 k/s the speed is considered enough for it to escape.
+            Two black holes orbit each other as a pair. A third massive object
+            passes close by and trades energy with them. One black hole can gain
+            speed and be flung out of the galaxy.
             """
         )
+
+# -------------------- Accessible explanation --------------------
+st.markdown(
+    """
+    <section class="glass-card" aria-labelledby="three-body-title">
+        <h2 id="three-body-title">How a three-body ejection can make a star trail</h2>
+        <p>
+            In this cenario two black holes are orbiting one another. A third massive object
+            swings past and changes their motion, like a gravitational slingshot.
+            One black hole can be flung away; this is called a
+            <strong>three-body ejection</strong>.
+        </p>
+        <p>
+            As the black hole travels through gas, its gravity bends and
+            compresses gas behind it. If that gas becomes dense enough, it can
+            collapse and form new stars. The stars are made from the gas in the
+            wake; they are not simply a trail of stars pulled along by the black
+            hole.
+        </p>
+        <p>
+            This is a proposed explanation for the RHB-1 candidate, not a
+            confirmed account of how its trail formed. The 3D trail shown here
+            is a simplified illustration.
+        </p>
+        <h3>How HST colors can help estimate stellar ages</h3>
+        <p>
+            HST's F606W and F814W filters measure a star's brightness in two
+            different wavelength ranges. Astronomers subtract the measured
+            magnitudes to get a color index:
+            <strong>F606W − F814W</strong>. They compare that color and the
+            star's brightness with stellar-evolution models (called
+            <em>isochrones</em>) to estimate an age. The estimate also depends
+            on factors such as dust and the stars' chemical composition.
+        </p>
+        <p>
+            The colors in this illustration are schematic, not HST measurements.
+            No ages are calculated here: real filter measurements and a
+            calibrated isochrone model are needed to make a defensible estimate.
+            F606W is optical and F814W reaches into the near-infrared; neither
+            filter alone gives an age.
+        </p>
+    </section>
+    """,
+    unsafe_allow_html=True,
+)
