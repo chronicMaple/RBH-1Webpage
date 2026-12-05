@@ -81,7 +81,7 @@ st.markdown(
     }
 
     .units-badge {
-        bottom: 72px;
+        bottom: 100px;
     }
 
     .model-column {
