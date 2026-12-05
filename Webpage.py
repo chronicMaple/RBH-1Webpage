@@ -80,6 +80,10 @@ st.markdown(
         font-size: 12px;
     }
 
+    .units-badge {
+        bottom: 72px;
+    }
+
     .model-column {
         position: relative;
     }
@@ -318,7 +322,7 @@ with left:
     )
     st.markdown(
             """
-            <div class="scale-badge">
+            <div class="scale-badge units-badge">
                 Units<br>
                 <strong>1 kpc = 3 261.5 light years</strong>
             </div>
