@@ -94,6 +94,12 @@ st.markdown(
         margin-top: 8px;
     }
 
+    .info-divider {
+        border: 0;
+        border-top: 1px solid rgba(137, 161, 255, 0.18);
+        margin: 14px 0;
+    }
+
     div[data-testid="stMetric"] {
         background: rgba(13, 19, 40, 0.65);
         border: 1px solid rgba(137, 161, 255, 0.12);
@@ -312,161 +318,41 @@ with left:
     )
     st.markdown("</div>", unsafe_allow_html=True)
 
-# -------------------- Object information and graph --------------------
-with right:
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-
-    st.markdown('<div class="object-title">RHB-1</div>', unsafe_allow_html=True)
-
-    c1, c2 = st.columns(2)
-    with c1:
-        st.markdown('<div class="fact-label">Rel. velocity</div>', unsafe_allow_html=True)
-        st.markdown('<div class="fact-value">~6,000 km/s</div>', unsafe_allow_html=True)
-    with c2:
-        st.markdown('<div class="fact-label">Est. age</div>', unsafe_allow_html=True)
-        st.markdown('<div class="fact-value">~13 Gyr</div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="fact-label">Likely origin</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="fact-value">Recoil from a galaxy merger</div>',
-        unsafe_allow_html=True,
-    )
-
-    st.markdown('<div class="fact-label">Model mass</div>', unsafe_allow_html=True)
-    st.markdown(
-        f'<div class="fact-value">{BLACK_HOLE_MASS_SOLAR:.1e} M☉</div>',
-        unsafe_allow_html=True,
-    )
-
-    st.markdown("</div>", unsafe_allow_html=True)
-
-    st.markdown('<div style="height: 12px"></div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="fact-label">Gravitational acceleration</div>',
-        unsafe_allow_html=True,
-    )
-
-    # Gravitational acceleration around the simplified black hole.
-    distance_kpc = np.logspace(-2, 1, 280)
-    distance_m = distance_kpc * KPC_M
-    acceleration = G * BLACK_HOLE_MASS_KG / distance_m**2
-    normalized = acceleration / np.max(acceleration)
-
-    gravity_fig = go.Figure()
-
-    gravity_fig.add_trace(
-        go.Scatter(
-            x=distance_kpc,
-            y=normalized,
-            mode="lines",
-            line=dict(color="#91aaff", width=3),
-            fill="tozeroy",
-            fillcolor="rgba(94,125,222,0.12)",
-            hovertemplate=(
-                "Distance: %{x:.3f} kpc"
-                "<br>Relative pull: %{y:.4f}"
-                "<extra></extra>"
-            ),
-        )
-    )
-
-    gravity_fig.add_vline(
-        x=0.50,
-        line_width=1,
-        line_dash="dash",
-        line_color="#cbd5ff",
-    )
-
-    gravity_fig.add_annotation(
-        x=0.50,
-        y=1,
-        xref="x",
-        yref="paper",
-        text="Reference",
-        showarrow=False,
-        xanchor="left",
-        yshift=8,
-        font=dict(color="#a7b5d8", size=10),
-    )
-
-    gravity_fig.update_layout(
-        height=245,
-        margin=dict(l=34, r=8, t=15, b=38),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        xaxis=dict(
-            title="Distance from RHB-1",
-            type="log",
-            color="#8998bd",
-            gridcolor="rgba(130,145,190,0.12)",
-            tickformat=".1",
-        ),
-        yaxis=dict(
-            title="Relative pull",
-            type="log",
-            color="#8998bd",
-            gridcolor="rgba(130,145,190,0.12)",
-        ),
-        hoverlabel=dict(
-            bgcolor="#10182f",
-            bordercolor="#738bdd",
-            font=dict(color="#ffffff", size=11),
-        ),
-    )
-
-    st.plotly_chart(
-        gravity_fig,
-        use_container_width=True,
-        config={"displayModeBar": False},
-    )
-
-    st.markdown(
-        """
-        <div class="small-note">
-            Gravitational values are normalized and intended for visual comparison only.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.markdown("</div>", unsafe_allow_html=True)
-
 # -------------------- Black hole ejection theory --------------------
 with right:
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.markdown('<div class="object-title">RHB-1</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="object-subtitle">A possible runaway black hole</div>',
-        unsafe_allow_html=True,
-    )
+    with st.container(height=650, border=False):
+        st.markdown('<div class="object-title">RHB-1</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="object-subtitle">A possible runaway black hole</div>',
+            unsafe_allow_html=True,
+        )
 
-    st.markdown("### How could a black hole be ejected?")
-    st.write(
-        "Black holes can be displaced from their host galaxies through powerful "
-        "interactions. Two proposed mechanisms are gravitational-wave recoil "
-        "after a black-hole merger, and a three-body interaction involving "
-        "multiple black holes."
-    )
+        st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
+        st.markdown("### How could a black hole be ejected?")
+        st.write(
+            "Black holes can be displaced from their host galaxies through powerful "
+            "interactions. Two proposed mechanisms are gravitational-wave recoil "
+            "after a black-hole merger, and a three-body interaction involving "
+            "multiple black holes."
+        )
 
-    st.markdown("### Possible ejection sequence")
-    st.markdown(
-        """
-        1. Two galaxies merge, bringing their central black holes together.
-        2. The black holes interact and may merge.
-        3. Asymmetric gravitational-wave emission can give the remnant a recoil.
-        4. If the recoil is strong enough, the black hole may travel away from
-           the galaxy with stars around it.
-        """
-    )
+        st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
+        st.markdown("### Possible ejection sequence")
+        st.markdown(
+            """
+            1. Two galaxies merge, bringing their central black holes together.
+            2. The black holes interact and may merge.
+            3. Asymmetric gravitational-wave emission can give the remnant a recoil.
+            4. If the recoil is strong enough, the black hole may travel away from
+               the galaxy with stars around it.
+            """
+        )
 
-    st.markdown("### What would support this idea?")
-    st.write(
-        "A candidate might show evidence of motion away from a galaxy, a compact "
-        "trail of associated stars, or signs of a past merger. These clues need "
-        "observational confirmation; the illustration here is not evidence that "
-        "RHB-1 was ejected."
-    )
-
-    st.markdown("</div>", unsafe_allow_html=True)
+        st.markdown('<hr class="info-divider">', unsafe_allow_html=True)
+        st.markdown("### What would support this idea?")
+        st.write(
+            "A candidate might show evidence of motion away from a galaxy, a compact "
+            "trail of associated stars, or signs of a past merger. These clues need "
+            "observational confirmation; this illustration is not evidence that "
+            "RHB-1 was ejected."
+        )
